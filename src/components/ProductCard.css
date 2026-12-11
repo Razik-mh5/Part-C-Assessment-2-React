@@ -1,0 +1,367 @@
+/* =====================================
+   PRODUCT CARD
+===================================== */
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: cardFadeIn 0.5s ease both;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.1);
+}
+
+/* =====================================
+   PRODUCT IMAGE
+===================================== */
+
+.product-image {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.07);
+}
+
+/* =====================================
+   PRODUCT CONTENT
+===================================== */
+
+.product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  min-width: 0;
+}
+
+.product-category {
+  width: fit-content;
+  padding: 5px 10px;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.product-name {
+  margin: 13px 0 8px;
+  color: #1e293b;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.product-description {
+  min-height: 42px;
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   PRICE AND ACTIONS
+===================================== */
+
+.product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.product-price {
+  min-width: 0;
+}
+
+.product-price span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.product-price h3 {
+  margin: 4px 0 0;
+  color: #1e3a8a;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* =====================================
+   ADD TO CART BUTTON
+===================================== */
+
+.add-cart-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 10px 15px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.add-cart-btn span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.add-cart-btn:hover {
+  background: #1e40af;
+  transform: translateY(-2px);
+}
+
+.add-cart-btn:active {
+  transform: scale(0.96);
+}
+
+.add-cart-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   QUANTITY CONTROLS
+===================================== */
+
+.product-quantity {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 112px;
+  min-height: 42px;
+  padding: 4px 7px;
+  flex-shrink: 0;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+}
+
+.product-quantity button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.product-quantity button:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+.product-quantity button:active {
+  transform: scale(0.94);
+}
+
+.product-quantity button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.product-quantity span {
+  min-width: 18px;
+  text-align: center;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* =====================================
+   CARD ANIMATION
+===================================== */
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .product-image {
+    height: 170px;
+  }
+
+  .product-content {
+    padding: 16px;
+  }
+
+  .product-bottom {
+    gap: 8px;
+  }
+
+  .product-price h3 {
+    font-size: 18px;
+  }
+
+  .add-cart-btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .product-quantity {
+    gap: 7px;
+    min-width: 100px;
+  }
+
+  .product-quantity button {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+  .product-card {
+    border-radius: 14px;
+  }
+
+  .product-image {
+    height: 210px;
+  }
+
+  .product-content {
+    padding: 18px;
+  }
+
+  .product-name {
+    font-size: 16px;
+  }
+
+  .product-description {
+    font-size: 12px;
+  }
+
+  .product-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .product-price h3 {
+    font-size: 18px;
+  }
+
+  .add-cart-btn {
+    min-height: 40px;
+    width: auto;
+    padding: 9px 12px;
+  }
+
+  .product-quantity {
+    min-height: 40px;
+    min-width: 100px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .product-content {
+    padding: 14px;
+  }
+
+  .product-bottom {
+    gap: 6px;
+  }
+
+  .product-price h3 {
+    font-size: 16px;
+  }
+
+  .add-cart-btn {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+
+  .product-quantity {
+    gap: 5px;
+    min-width: 90px;
+    padding: 4px;
+  }
+
+  .product-quantity button {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image img,
+  .add-cart-btn,
+  .product-quantity button {
+    animation: none;
+    transition: none;
+  }
+}
